@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>عز يامال العز</title>
-  <meta name="description" content="شارك برسالتك لتضيء خلية في درع الوطن">
+  <meta name="description" content="شارك برسالتك لتضيء نجمة في درع الوطن">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
 
     button {
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, filter 0.15s ease, transform 0.15s ease;
     }
 
     .container {
@@ -117,18 +117,19 @@
       text-align: center;
     }
 
-    /* درع الوطن والخلايا السداسية */
+    /* درع الوطن والنجوم الـ 100 */
     .shield-stage {
       position: relative;
       width: 100%;
-      max-width: 430px;
-      aspect-ratio: 430 / 480;
+      max-width: 440px;
+      aspect-ratio: 440 / 490;
       margin: 0 auto;
     }
 
-    .hex-grid {
+    .stars-layer {
       position: absolute;
       inset: 0;
+      z-index: 2;
     }
 
     .shield-frame {
@@ -137,58 +138,71 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      filter: drop-shadow(0 0 4px rgba(214, 174, 84, 0.5));
+      z-index: 1;
+      filter: drop-shadow(0 0 5px rgba(214, 174, 84, 0.55));
     }
 
-    .hex-cell {
+    .star-node {
       position: absolute;
-      width: 7.2%;
-      height: 7.52%;
+      width: 6.4%;
+      height: 5.75%;
       padding: 0;
       border: 0;
       background: none;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
     }
 
-    .hex-cell .hex-outer,
-    .hex-cell .hex-inner {
+    .star-node:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .star-node .star-outer,
+    .star-node .star-inner {
       position: absolute;
-      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
     }
 
-    .hex-cell .hex-outer {
+    .star-node .star-outer {
       inset: 0;
-      background: linear-gradient(135deg, #3b7274 0 45%, #0a2b2c 55%);
+      background: linear-gradient(145deg, #4b8688, #0c2f30);
     }
 
-    .hex-cell .hex-inner {
-      inset: 7%;
-      background: radial-gradient(circle at 40% 35%, #22595b, #17494b 60%);
+    .star-node .star-inner {
+      inset: 11%;
+      background: radial-gradient(circle at 45% 35%, #276567, #133c3d 70%);
     }
 
-    .hex-cell.is-off {
-      opacity: 0.55;
-      cursor: default;
+    .star-node.is-lit {
+      filter: drop-shadow(0 0 6px rgba(255, 226, 156, 0.95));
     }
 
-    .hex-cell.is-lit {
-      filter: drop-shadow(0 0 5px rgba(255, 226, 156, 0.85));
+    .star-node.is-lit .star-outer {
+      background: linear-gradient(145deg, #fff5be, #b58530);
     }
 
-    .hex-cell.is-lit .hex-outer {
-      background: linear-gradient(135deg, #fff0a5, #b58530);
+    .star-node.is-lit .star-inner {
+      background: linear-gradient(145deg, #fff6c4, #eab94c 55%, #b88428);
     }
 
-    .hex-cell.is-lit .hex-inner {
-      background: linear-gradient(135deg, #fff0a5, #e3b952 50%, #b58530);
+    .star-node.is-selected {
+      filter: drop-shadow(0 0 8px var(--gold-bright)) drop-shadow(0 0 4px #ffffff);
+      transform: translate(-50%, -50%) scale(1.18);
     }
 
-    .hex-cell.is-selected {
-      filter: drop-shadow(0 0 7px var(--gold-bright)) drop-shadow(0 0 3px #ffffff);
-    }
-
-    .hex-cell.is-selected .hex-outer {
-      background: var(--gold-bright);
+    .star-node.is-selected .star-outer {
+      background: #ffffff;
     }
 
     .shield-counter {
@@ -214,8 +228,8 @@
 
     .cell-popover {
       position: absolute;
-      z-index: 5;
-      width: 175px;
+      z-index: 10;
+      width: 195px;
       background: #ffffff;
       color: var(--ink);
       border: 2px solid var(--gold);
@@ -224,8 +238,8 @@
       font-size: 13px;
       text-align: right;
       transform: translate(-50%, -100%);
-      margin-top: -8px;
-      max-height: 170px;
+      margin-top: -12px;
+      max-height: 190px;
       overflow: auto;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
@@ -245,6 +259,16 @@
       color: var(--heading);
       display: block;
       margin-bottom: 2px;
+    }
+
+    .cell-popover img {
+      display: block;
+      width: 100%;
+      max-height: 100px;
+      object-fit: contain;
+      margin-top: 6px;
+      border-radius: 6px;
+      background: #f6fbfa;
     }
 
     /* البطاقات الفاتحة (النموذج والمشاركات) */
@@ -277,6 +301,7 @@
     }
 
     input[type="text"],
+    input[type="password"],
     textarea {
       width: 100%;
       border: 1px solid #b9d6d3;
@@ -287,7 +312,8 @@
       color: var(--ink);
     }
 
-    input[type="text"] {
+    input[type="text"],
+    input[type="password"] {
       height: 40px;
     }
 
@@ -445,6 +471,17 @@
       word-break: break-word;
     }
 
+    .post-drawing {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      margin-top: 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #bce4df;
+    }
+
     /* قسم الدعاء */
     .dua-section {
       position: relative;
@@ -492,60 +529,76 @@
     /* التذييل */
     .site-footer {
       position: relative;
-      margin-top: 24px;
-      line-height: 0;
+      max-width: 1080px;
+      margin: 20px auto 16px;
+      min-height: 310px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      min-height: 300px;
-    }
-
-    .site-footer .footer-bg {
-      width: 100%;
-      height: 100%;
-      min-height: 300px;
-      object-fit: cover;
-      display: block;
-      background: linear-gradient(180deg, #042425, #021415);
-      -webkit-mask-image: linear-gradient(transparent, #000 22%);
-      mask-image: linear-gradient(transparent, #000 22%);
-    }
-
-    .footer-overlay {
-      position: absolute;
-      inset: 0;
-      line-height: 1.65;
+      border: 1px solid rgba(214, 174, 84, 0.35);
+      box-shadow: var(--shadow-card);
+      background: linear-gradient(150deg, #094446, #021718);
       text-align: center;
       color: #ffffff;
-      background: linear-gradient(to bottom, rgba(3, 27, 28, 0.52), rgba(2, 20, 21, 0.68));
     }
 
-    .footer-overlay .footer-credits {
+    .footer-soldier-bg {
       position: absolute;
-      top: 8%;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.58;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .site-footer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(3, 27, 28, 0.62), rgba(2, 19, 20, 0.76));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 310px;
+    }
+
+    .footer-credits {
       font-weight: 700;
-      font-size: clamp(13px, 3.6vw, 18px);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      font-size: clamp(14px, 3.4vw, 17px);
+      line-height: 1.55;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    .footer-overlay .footer-thanks {
-      position: absolute;
-      top: 56%;
-      width: 100%;
-      font-size: clamp(14px, 3.8vw, 20px);
+    .footer-thanks {
+      font-family: "Cairo", sans-serif;
+      font-size: clamp(15px, 3.8vw, 20px);
+      line-height: 1.55;
       color: var(--gold-light);
       font-weight: 700;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      margin-top: calc(1.55em * 6);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    .footer-overlay .footer-emblem {
-      position: absolute;
-      top: 66%;
-      left: 50%;
-      width: min(170px, 28%);
-      height: auto;
-      transform: translateX(-50%);
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
-      border-radius: 10px;
+    .footer-emblem-above {
+      display: block;
+      width: auto;
+      max-width: 145px;
+      max-height: 82px;
+      object-fit: contain;
+      margin-top: 10px;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
     }
 
     /* نافذة الإدارة */
@@ -574,6 +627,16 @@
       max-height: 90vh;
       overflow: auto;
     }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e3efef;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
@@ -581,7 +644,7 @@
     <p class="org-line">المملكة العربية السعودية</p>
     <p class="org-line">إدارة التعليم بمنطقة المدينة المنورة</p>
     <p class="org-line">المدرسة الابتدائية الأولى</p>
-    <img class="site-logo" src="شعار يامال العز.png" alt="شعار يامال العز">
+    <img class="site-logo" src="شعار يامال العز.png" alt="شعار يامال العز" onerror="this.style.display='none';">
     <div class="tagline">يامال العز نردّدها.. وجنودنا تجسّدها</div>
   </header>
 
@@ -589,32 +652,31 @@
     <section class="shield-card" aria-labelledby="shield-heading">
       <h2 id="shield-heading">رسالة منك… لبنة في درع وطنك</h2>
       <div class="shield-stage" id="shield-stage">
-        <div class="hex-grid" id="hex-grid"></div>
-        <svg class="shield-frame" viewBox="0 0 430 480" aria-hidden="true">
-          <path d="M215 8 L401 60 L401 258 Q393 380 215 472 Q37 380 29 258 L29 60 Z" fill="none" stroke="#dbb960" stroke-width="2" />
-          <path d="M215 16 L393 66 L393 257 Q385 372 215 462 Q45 372 37 257 L37 66 Z" fill="none" stroke="#9c7935" stroke-width="1" />
-          <path id="shield-hit" d="M215 12 L397 63 L397 258 Q389 376 215 467 Q41 376 33 258 L33 63 Z" fill="none" />
+        <div class="stars-layer" id="stars-layer"></div>
+        <svg class="shield-frame" viewBox="0 0 440 490" aria-hidden="true">
+          <path d="M220 10 L410 64 L410 264 Q401 390 220 480 Q39 390 30 264 L30 64 Z" fill="none" stroke="#dbb960" stroke-width="2.2" />
+          <path d="M220 19 L401 70 L401 263 Q392 380 220 469 Q48 380 39 263 L39 70 Z" fill="none" stroke="#9c7935" stroke-width="1.1" />
         </svg>
       </div>
-      <div class="shield-counter">الخلايا المضيئة: <strong id="lit-count">0 / 110</strong></div>
+      <div class="shield-counter">النجوم المضيئة: <strong id="lit-count">0 / 100</strong></div>
       <div class="shield-complete" id="shield-complete"></div>
     </section>
 
     <section class="light-card" id="contribution-form" aria-labelledby="form-heading">
       <h2 id="form-heading">لنشارِك في بناء وطننا</h2>
-      <p class="card-subtitle">رسالتك تُضيء خليةً في درع الوطن.</p>
+      <p class="card-subtitle">رسالتك تُضيء نجمةً في درع الوطن.</p>
 
       <label class="field-label" for="sender-name">الاسم</label>
       <input type="text" id="sender-name" maxlength="40" autocomplete="off" placeholder="اكتب اسمك">
 
       <span class="field-label">نوع المشاركة</span>
       <div class="kind-picker" role="group" aria-label="نوع المشاركة">
-        <button type="button" data-kind="card">🌿 بطاقة جاهزة</button>
+        <button type="button" data-kind="card" class="is-active">🌿 بطاقة جاهزة</button>
         <button type="button" data-kind="text">✍️ رسالة</button>
         <button type="button" data-kind="draw">🎨 رسمة</button>
       </div>
 
-      <div class="preset-cards" id="preset-cards" hidden></div>
+      <div class="preset-cards" id="preset-cards"></div>
 
       <div class="drawing-box" id="drawing-box" hidden>
         <canvas id="draw-canvas" width="520" height="520" aria-label="لوحة الرسم"></canvas>
@@ -630,7 +692,7 @@
 
       <p class="selected-cell-note" id="selected-cell-note" hidden></p>
 
-      <button type="button" class="btn-gold" id="submit-post">هيا نُضيء معًا قطعةً من درع الوطن برسائلنا.</button>
+      <button type="button" class="btn-gold" id="submit-post">هيا نُضيء معًا نجمةً في درع الوطن برسائلنا.</button>
       <div class="form-error" id="form-error" role="alert"></div>
     </section>
 
@@ -649,20 +711,612 @@
   </section>
 
   <footer class="site-footer">
-    <img class="footer-bg" src="تنزيل.jpeg" alt="خلفية التذييل">
-    <div class="footer-overlay">
+    <img
+      class="footer-soldier-bg"
+      src="تنزيل_3.jpeg"
+      alt=""
+      aria-hidden="true"
+      onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='تنزيل_2.jpeg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='تنزيل.jpeg';}else{this.style.display='none';}"
+    >
+    <div class="footer-content">
       <div class="footer-credits">
         إعداد المعلمة : إسراء السهلي<br>
         مديرة المدرسة : منى الغامدي<br>
         المدرسة الابتدائية الأولى
       </div>
       <div class="footer-thanks">شكرًا لمن يقف على الجبهات</div>
-      <img class="footer-emblem" src="شعار الجبهة.png" alt="شعار اعتزاز ووزارة التعليم">
+      <img class="footer-emblem-above" src="شعار الجبهة.png" alt="شعار اعتزاز ووزارة التعليم" onerror="this.style.display='none';">
     </div>
   </footer>
 
   <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-label="لوحة الإدارة">
     <div class="admin-panel" id="admin-panel"></div>
   </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ezz_watan_stars_100_v1";
+      const ADMIN_PASS = "1234";
+      const TOTAL_STARS = 100;
+      const PRESET_MESSAGES = [
+        "دمتِ يا بلادي شامخةً بالعز والأمان، وحفظ الله جنودنا البواسل في كل ميدان.",
+        "بأرواحنا ودعائنا نقف خلف حماة الوطن؛ فأنتم درعه الحصين وفخره الدائم.",
+        "يامال العز.. سواعدكم تحرس حدودنا، ودعواتنا ترافق خطاكم بالنصر والسلامة."
+      ];
+
+      const DEFAULT_STATE = {
+        posts: [],
+        duaCount: 0
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { posts: [], duaCount: 0 };
+          const parsed = JSON.parse(raw);
+          return {
+            posts: Array.isArray(parsed.posts) ? parsed.posts : [],
+            duaCount: Number(parsed.duaCount) || 0
+          };
+        } catch (_) {
+          return { ...DEFAULT_STATE };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      let state = loadState();
+      let currentKind = "card";
+      let selectedStarId = null;
+      let activePopover = null;
+
+      const starsLayerEl = document.getElementById("stars-layer");
+      const shieldStageEl = document.getElementById("shield-stage");
+      const litCountEl = document.getElementById("lit-count");
+      const shieldCompleteEl = document.getElementById("shield-complete");
+      const senderNameEl = document.getElementById("sender-name");
+      const kindButtons = Array.from(document.querySelectorAll(".kind-picker button"));
+      const presetCardsEl = document.getElementById("preset-cards");
+      const drawingBoxEl = document.getElementById("drawing-box");
+      const messageInputEl = document.getElementById("message-input");
+      const selectedCellNoteEl = document.getElementById("selected-cell-note");
+      const submitPostBtn = document.getElementById("submit-post");
+      const formErrorEl = document.getElementById("form-error");
+      const postsGridEl = document.getElementById("posts-grid");
+      const duaCountEl = document.getElementById("dua-count");
+      const duaBtnEl = document.getElementById("dua-btn");
+      const adminGearEl = document.getElementById("admin-gear");
+      const adminModalEl = document.getElementById("admin-modal");
+      const adminPanelEl = document.getElementById("admin-panel");
+
+      function generateShieldStars(targetCount) {
+        const candidates = [];
+        const rows = 13;
+        for (let r = 0; r < rows; r++) {
+          const yNorm = r / (rows - 1);
+          const topPct = 13 + yNorm * 77;
+
+          let halfWidthPct;
+          if (yNorm < 0.52) {
+            halfWidthPct = 37;
+          } else {
+            const taper = (yNorm - 0.52) / 0.48;
+            halfWidthPct = 37 * (1 - 0.84 * Math.pow(taper, 1.12));
+          }
+
+          const cols = Math.max(1, Math.round((halfWidthPct * 2) / 7.8));
+          const stagger = (r % 2 === 1) ? 0.35 : -0.35;
+
+          for (let c = 0; c < cols; c++) {
+            const ratio = cols === 1 ? 0 : ((c + 0.5 + stagger * 0.25) / cols) * 2 - 1;
+            const leftPct = 50 + ratio * halfWidthPct;
+            const edgePenalty = Math.abs(ratio);
+            candidates.push({ leftPct, topPct, r, c, edgePenalty });
+          }
+        }
+
+        candidates.sort(function (a, b) {
+          if (a.r !== b.r) return a.r - b.r;
+          return a.leftPct - b.leftPct;
+        });
+
+        let chosen = candidates.slice();
+        while (chosen.length > targetCount) {
+          let minDist = Infinity;
+          let removeIdx = 0;
+          for (let i = 0; i < chosen.length; i++) {
+            for (let j = i + 1; j < chosen.length; j++) {
+              const dx = chosen[i].leftPct - chosen[j].leftPct;
+              const dy = (chosen[i].topPct - chosen[j].topPct) * 1.1;
+              const d = Math.hypot(dx, dy);
+              if (d < minDist) {
+                minDist = d;
+                removeIdx = chosen[i].edgePenalty >= chosen[j].edgePenalty ? i : j;
+              }
+            }
+          }
+          chosen.splice(removeIdx, 1);
+        }
+
+        chosen.sort(function (a, b) {
+          if (Math.abs(a.topPct - b.topPct) > 2.2) return a.topPct - b.topPct;
+          return b.leftPct - a.leftPct;
+        });
+
+        return chosen.slice(0, targetCount).map(function (pt, idx) {
+          return {
+            id: idx + 1,
+            leftPct: pt.leftPct,
+            topPct: pt.topPct,
+            el: null
+          };
+        });
+      }
+
+      const stars = generateShieldStars(TOTAL_STARS);
+
+      stars.forEach(function (star) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-node";
+        btn.dataset.starId = String(star.id);
+        btn.style.left = star.leftPct.toFixed(2) + "%";
+        btn.style.top = star.topPct.toFixed(2) + "%";
+        btn.setAttribute("aria-label", "نجمة رقم " + star.id);
+
+        const outer = document.createElement("span");
+        outer.className = "star-outer";
+        const inner = document.createElement("span");
+        inner.className = "star-inner";
+
+        btn.appendChild(outer);
+        btn.appendChild(inner);
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          onStarClick(star.id, star);
+        });
+
+        starsLayerEl.appendChild(btn);
+        star.el = btn;
+      });
+
+      PRESET_MESSAGES.forEach(function (msg) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = msg;
+        b.addEventListener("click", function () {
+          presetCardsEl.querySelectorAll("button").forEach(function (x) {
+            x.classList.remove("is-active");
+          });
+          b.classList.add("is-active");
+          messageInputEl.value = msg;
+          formErrorEl.textContent = "";
+          messageInputEl.focus();
+        });
+        presetCardsEl.appendChild(b);
+      });
+
+      const canvas = document.getElementById("draw-canvas");
+      const ctx = canvas.getContext("2d");
+      const drawColorEl = document.getElementById("draw-color");
+      const clearCanvasBtn = document.getElementById("clear-canvas");
+      const restoreCanvasBtn = document.getElementById("restore-canvas");
+      let drawing = false;
+      let hasDrawn = false;
+      let backupDataUrl = "";
+
+      function initCanvas() {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        hasDrawn = false;
+      }
+      initCanvas();
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        const pt = getCanvasPoint(e);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.strokeStyle = drawColorEl.value;
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        hasDrawn = true;
+      }
+
+      function endDraw() {
+        if (!drawing) return;
+        drawing = false;
+        ctx.closePath();
+        if (hasDrawn) {
+          backupDataUrl = canvas.toDataURL("image/png");
+        }
+      }
+
+      canvas.addEventListener("pointerdown", startDraw);
+      canvas.addEventListener("pointermove", moveDraw);
+      window.addEventListener("pointerup", endDraw);
+
+      clearCanvasBtn.addEventListener("click", function () {
+        if (hasDrawn) backupDataUrl = canvas.toDataURL("image/png");
+        initCanvas();
+      });
+
+      restoreCanvasBtn.addEventListener("click", function () {
+        if (!backupDataUrl) return;
+        const img = new Image();
+        img.onload = function () {
+          initCanvas();
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          hasDrawn = true;
+        };
+        img.src = backupDataUrl;
+      });
+
+      kindButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentKind = btn.dataset.kind;
+          kindButtons.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          presetCardsEl.hidden = currentKind !== "card";
+          drawingBoxEl.hidden = currentKind !== "draw";
+          formErrorEl.textContent = "";
+        });
+      });
+
+      function closePopover() {
+        if (activePopover) {
+          activePopover.remove();
+          activePopover = null;
+        }
+      }
+
+      document.addEventListener("click", function () {
+        closePopover();
+      });
+
+      function onStarClick(starId, starObj) {
+        const post = state.posts.find(function (p) {
+          return Number(p.starId) === Number(starId);
+        });
+
+        closePopover();
+
+        if (!post) {
+          selectedStarId = starId;
+          selectedCellNoteEl.hidden = false;
+          selectedCellNoteEl.textContent = "تم اختيار النجمة رقم (" + starId + ") لإضاءتها بمشاركتك.";
+          updateShieldUI();
+          return;
+        }
+
+        const pop = document.createElement("div");
+        pop.className = "cell-popover";
+        pop.style.left = starObj.leftPct + "%";
+        pop.style.top = starObj.topPct + "%";
+        pop.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+        });
+
+        const title = document.createElement("strong");
+        title.textContent = post.name + " (نجمة " + starId + ")";
+        pop.appendChild(title);
+
+        if (post.text) {
+          const p = document.createElement("div");
+          p.textContent = post.text;
+          pop.appendChild(p);
+        }
+
+        if (post.drawing) {
+          const img = document.createElement("img");
+          img.src = post.drawing;
+          img.alt = "رسمة " + post.name;
+          pop.appendChild(img);
+        }
+
+        shieldStageEl.appendChild(pop);
+        activePopover = pop;
+      }
+
+      function pickNextStarId() {
+        if (selectedStarId) {
+          const exists = state.posts.some(function (p) {
+            return Number(p.starId) === Number(selectedStarId);
+          });
+          if (!exists) return selectedStarId;
+        }
+        const used = new Set(state.posts.map(function (p) {
+          return Number(p.starId);
+        }));
+        for (let i = 1; i <= stars.length; i++) {
+          if (!used.has(i)) return i;
+        }
+        return (state.posts.length % stars.length) + 1;
+      }
+
+      function updateShieldUI() {
+        const litIds = new Set(state.posts.map(function (p) {
+          return Number(p.starId);
+        }));
+
+        stars.forEach(function (star) {
+          const isLit = litIds.has(star.id);
+          const isSel = Number(selectedStarId) === star.id;
+          star.el.classList.toggle("is-lit", isLit);
+          star.el.classList.toggle("is-selected", isSel);
+        });
+
+        litCountEl.textContent = litIds.size + " / " + stars.length;
+        shieldCompleteEl.textContent = litIds.size >= stars.length
+          ? "اكتملت جميع النجوم المئة في درع الوطن!"
+          : "";
+      }
+
+      function renderPosts() {
+        postsGridEl.innerHTML = "";
+        if (!state.posts.length) {
+          const empty = document.createElement("p");
+          empty.style.textAlign = "center";
+          empty.style.color = "#456364";
+          empty.textContent = "لا توجد مشاركات بعد — كن أول من يضيء نجمة في درع الوطن.";
+          postsGridEl.appendChild(empty);
+          return;
+        }
+
+        const kindLabels = {
+          card: "بطاقة جاهزة",
+          text: "رسالة",
+          draw: "رسمة"
+        };
+
+        state.posts.slice().reverse().forEach(function (post) {
+          const card = document.createElement("article");
+          card.className = "post-item";
+
+          const header = document.createElement("div");
+          const author = document.createElement("strong");
+          author.textContent = post.name;
+
+          const badge = document.createElement("span");
+          badge.className = "post-badge";
+          badge.textContent = (kindLabels[post.kind] || "مشاركة") + " · نجمة " + post.starId;
+
+          header.appendChild(author);
+          header.appendChild(badge);
+          card.appendChild(header);
+
+          if (post.text) {
+            const p = document.createElement("p");
+            p.textContent = post.text;
+            card.appendChild(p);
+          }
+
+          if (post.drawing) {
+            const img = document.createElement("img");
+            img.className = "post-drawing";
+            img.src = post.drawing;
+            img.alt = "رسمة " + post.name;
+            card.appendChild(img);
+          }
+
+          postsGridEl.appendChild(card);
+        });
+      }
+
+      submitPostBtn.addEventListener("click", function () {
+        const name = senderNameEl.value.trim();
+        const text = messageInputEl.value.trim();
+        formErrorEl.textContent = "";
+
+        if (!name) {
+          formErrorEl.textContent = "يرجى كتابة الاسم قبل إرسال المشاركة.";
+          senderNameEl.focus();
+          return;
+        }
+
+        if (currentKind === "draw" && !hasDrawn) {
+          formErrorEl.textContent = "يرجى رسم شيء على اللوحة أولاً.";
+          return;
+        }
+
+        if (currentKind !== "draw" && !text) {
+          formErrorEl.textContent = "يرجى اختيار بطاقة جاهزة أو كتابة رسالة.";
+          messageInputEl.focus();
+          return;
+        }
+
+        const starId = pickNextStarId();
+        const drawingData = currentKind === "draw" && hasDrawn
+          ? canvas.toDataURL("image/png")
+          : "";
+
+        state.posts.push({
+          id: Date.now(),
+          name: name,
+          kind: currentKind,
+          text: text,
+          drawing: drawingData,
+          starId: starId
+        });
+
+        selectedStarId = null;
+        selectedCellNoteEl.hidden = true;
+        messageInputEl.value = "";
+        presetCardsEl.querySelectorAll("button").forEach(function (b) {
+          b.classList.remove("is-active");
+        });
+        if (currentKind === "draw") {
+          initCanvas();
+        }
+
+        saveState();
+        updateShieldUI();
+        renderPosts();
+      });
+
+      duaCountEl.textContent = String(state.duaCount);
+      duaBtnEl.addEventListener("click", function () {
+        state.duaCount += 1;
+        duaCountEl.textContent = String(state.duaCount);
+        saveState();
+      });
+
+      adminGearEl.addEventListener("click", function () {
+        adminModalEl.classList.add("is-open");
+        renderAdminLogin();
+      });
+
+      adminModalEl.addEventListener("click", function (e) {
+        if (e.target === adminModalEl) {
+          adminModalEl.classList.remove("is-open");
+        }
+      });
+
+      function renderAdminLogin() {
+        adminPanelEl.innerHTML = "";
+        const h3 = document.createElement("h3");
+        h3.style.marginTop = "0";
+        h3.textContent = "دخول الإدارة";
+
+        const input = document.createElement("input");
+        input.type = "password";
+        input.placeholder = "أدخل الرقم السري";
+
+        const err = document.createElement("div");
+        err.className = "form-error";
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "8px";
+        actions.style.marginTop = "12px";
+
+        const enterBtn = document.createElement("button");
+        enterBtn.type = "button";
+        enterBtn.textContent = "دخول";
+        enterBtn.addEventListener("click", function () {
+          if (input.value === ADMIN_PASS) {
+            renderAdminDashboard();
+          } else {
+            err.textContent = "الرقم السري غير صحيح.";
+          }
+        });
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.textContent = "إغلاق";
+        closeBtn.addEventListener("click", function () {
+          adminModalEl.classList.remove("is-open");
+        });
+
+        actions.appendChild(enterBtn);
+        actions.appendChild(closeBtn);
+        adminPanelEl.appendChild(h3);
+        adminPanelEl.appendChild(input);
+        adminPanelEl.appendChild(err);
+        adminPanelEl.appendChild(actions);
+      }
+
+      function renderAdminDashboard() {
+        adminPanelEl.innerHTML = "";
+
+        const h3 = document.createElement("h3");
+        h3.style.marginTop = "0";
+        h3.textContent = "إدارة المشاركات (" + state.posts.length + ")";
+        adminPanelEl.appendChild(h3);
+
+        if (!state.posts.length) {
+          const p = document.createElement("p");
+          p.textContent = "لا توجد مشاركات لحذفها.";
+          adminPanelEl.appendChild(p);
+        } else {
+          state.posts.slice().reverse().forEach(function (post) {
+            const row = document.createElement("div");
+            row.className = "admin-row";
+
+            const span = document.createElement("span");
+            span.textContent = post.name + " (نجمة " + post.starId + "): " + (post.text || "رسمة");
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.textContent = "حذف";
+            delBtn.addEventListener("click", function () {
+              state.posts = state.posts.filter(function (item) {
+                return item.id !== post.id;
+              });
+              saveState();
+              updateShieldUI();
+              renderPosts();
+              renderAdminDashboard();
+            });
+
+            row.appendChild(span);
+            row.appendChild(delBtn);
+            adminPanelEl.appendChild(row);
+          });
+        }
+
+        const footerBtns = document.createElement("div");
+        footerBtns.style.display = "flex";
+        footerBtns.style.gap = "8px";
+        footerBtns.style.marginTop = "14px";
+        footerBtns.style.flexWrap = "wrap";
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.textContent = "إعادة ضبط الكل";
+        resetBtn.addEventListener("click", function () {
+          state = { posts: [], duaCount: 0 };
+          selectedStarId = null;
+          selectedCellNoteEl.hidden = true;
+          duaCountEl.textContent = "0";
+          saveState();
+          updateShieldUI();
+          renderPosts();
+          renderAdminDashboard();
+        });
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.textContent = "إغلاق";
+        closeBtn.addEventListener("click", function () {
+          adminModalEl.classList.remove("is-open");
+        });
+
+        footerBtns.appendChild(resetBtn);
+        footerBtns.appendChild(closeBtn);
+        adminPanelEl.appendChild(footerBtns);
+      }
+
+      updateShieldUI();
+      renderPosts();
+    })();
+  </script>
 </body>
 </html>
