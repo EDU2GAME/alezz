@@ -538,12 +538,10 @@
       opacity: 0.7;
     }
 
-    /* التذييل: صورة الجندي تملأ المستطيل الأخير بالكامل */
+    /* التذييل */
     .site-footer {
-      position: relative;
       max-width: 1080px;
       margin: 20px auto 16px;
-      min-height: 460px;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid rgba(214, 174, 84, 0.35);
@@ -551,50 +549,35 @@
       background: linear-gradient(150deg, #094446, #021718);
       text-align: center;
       color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
-    .footer-soldier-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      opacity: 0.92;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .site-footer::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(3, 27, 28, 0.56), rgba(3, 27, 28, 0.25) 45%, rgba(2, 19, 20, 0.76));
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .footer-top-bar {
+    .footer-hero-wrap {
       position: relative;
-      z-index: 3;
-      padding: 24px 16px 14px;
+      width: 100%;
+    }
+
+    .footer-soldier-img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .footer-credits {
+      position: absolute;
+      top: 24px;
+      inset-inline: 16px;
+      z-index: 2;
+      font-family: "Tajawal", Tahoma, sans-serif;
       font-weight: 700;
-      font-size: clamp(18px, 3.8vw, 21px);
-      line-height: 1.65;
+      font-size: clamp(18px, 3.8vw, 22px);
+      line-height: 1.75;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.9);
     }
 
-    .footer-bottom-overlay {
-      position: relative;
-      z-index: 3;
-      padding: 18px 16px 28px;
+    .footer-bottom-bar {
+      padding: 24px 16px 32px;
+      background: linear-gradient(to bottom, #052e30, #021718);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -606,19 +589,15 @@
       line-height: 1.55;
       color: var(--gold-light);
       font-weight: 700;
-      margin-top: 0;
-      margin-bottom: 28px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      margin: 0 0 24px;
     }
 
     .footer-emblem-above {
       display: block;
       width: auto;
-      max-width: 290px;
-      max-height: 164px;
+      max-width: min(580px, 92%);
+      max-height: 328px;
       object-fit: contain;
-      margin-top: 0;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.9));
     }
 
     /* نافذة الإدارة */
@@ -664,7 +643,7 @@
     <p class="org-line">المملكة العربية السعودية</p>
     <p class="org-line">إدارة التعليم بمنطقة المدينة المنورة</p>
     <p class="org-line">المدرسة الابتدائية الأولى</p>
-    <img class="site-logo" src="شعار يامال العز.png" alt="شعار يامال العز" onerror="this.style.display='none';">
+    <img class="site-logo" src="logo1.png" alt="شعار يامال العز" onerror="this.style.display='none';">
     <div class="tagline">يامال العز نردّدها.. وجنودنا تجسّدها</div>
   </header>
 
@@ -731,15 +710,8 @@
   </section>
 
   <footer class="site-footer">
-    <img
-      id="soldier-footer-img"
-      class="footer-soldier-bg"
-      src="الجندي.jpeg"
-      alt=""
-      aria-hidden="true"
-    >
-
-    <div class="footer-top-bar">
+    <div class="footer-hero-wrap">
+      <img class="footer-soldier-img" src="sulder.jpeg" alt="حماة الوطن" onerror="this.style.display='none';">
       <div class="footer-credits">
         إعداد المعلمة : إسراء السهلي<br>
         مديرة المدرسة : منى الغامدي<br>
@@ -747,9 +719,9 @@
       </div>
     </div>
 
-    <div class="footer-bottom-overlay" id="footer-bottom-overlay">
+    <div class="footer-bottom-bar">
       <div class="footer-thanks">شكرًا لمن يقف على الجبهات</div>
-      <img class="footer-emblem-above" src="شعار الجبهة.png" alt="شعار اعتزاز ووزارة التعليم" onerror="this.style.display='none';">
+      <img class="footer-emblem-above" src="logo2.png" alt="شعار اعتزاز ووزارة التعليم" onerror="this.style.display='none';">
     </div>
   </footer>
 
@@ -759,7 +731,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "ezz_watan_stars_100_v7";
+      const STORAGE_KEY = "ezz_watan_stars_100_clean";
       const ADMIN_PASS = "1234@#";
       const TOTAL_STARS = 100;
       const PRESET_MESSAGES = [
@@ -770,28 +742,6 @@
         "فخرنا بكم يعلو كل السماء؛ فبكم يطمئن الوطن وتزدهر أيامه.",
         "نقف صفًا واحدًا خلف قيادتنا وحماة ثغورنا، وندعو الله أن يحفظ أرض الحرمين من كل سوء."
       ];
-
-      const soldierImgEl = document.getElementById("soldier-footer-img");
-      if (soldierImgEl) {
-        const soldierCandidates = [
-          "الجندي.jpeg",
-          "الجندي.jpg",
-          "الجندي.png",
-          "الجندي.webp",
-          "soldier.jpeg",
-          "soldier.jpg",
-          "soldier.png"
-        ];
-        let candidateIdx = 0;
-        soldierImgEl.addEventListener("error", function () {
-          candidateIdx += 1;
-          if (candidateIdx < soldierCandidates.length) {
-            soldierImgEl.src = soldierCandidates[candidateIdx];
-          } else {
-            soldierImgEl.style.display = "none";
-          }
-        });
-      }
 
       const DEFAULT_STATE = {
         posts: [],
